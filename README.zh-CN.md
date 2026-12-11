@@ -81,3 +81,18 @@ python3 import_switch_records.py      # 先改文件顶部的 SOURCE
   （32 GB）与 `15750504`（64 GB），VFL/YaFTL/FTL 均报 OK。
 - 生成记录时，keybag 与 seal 两个 one-shot 需要 Windows 版引擎 DLL；那属于
   模拟器侧，不在本仓库。
+
+## 越狱资源（Jailbreak/）
+
+仓库内 `Jailbreak/` 目录放置了 `--jailbreak` 需要的三个资源，便于离线生成记录：
+
+| 文件 | 大小 | 用途 |
+|---|---|---|
+| `freeze.tar.gz` | 8.2 MB | saurik 的 Cydia bootstrap（Cydia 1.1.30、apt、dpkg、bash 等） |
+| `cydiasubstrate.tar` | 130 KB | MobileSubstrate 0.9.7114 及其 Safe Mode 插件 |
+| `cydiahttpatch.tar` | 120 KB | Cydia HTTPatch（3.x 的 TLS 兼容补丁，6.x 一般用不到） |
+
+使用方式：把它们放在某目录 `X/Jailbreak/` 下，然后让 `firmwarekit create` 的
+`--cache` 指向 `X` 的子目录（`--cache X/ipsw-cache`），即可命中本地缓存、不联网。
+
+`recreate_jailbreak_records.sh` 就是按这个约定写的。

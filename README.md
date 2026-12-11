@@ -84,3 +84,17 @@ used for the jailbroken 32 GB / 64 GB records, including the cache reuse.
   (32 GB) and `15750504` (64 GB), and VFL/YaFTL/FTL all report OK.
 - Record generation needs a Windows DLL build of the engine for the keybag and
   seal one-shots; that build lives with the emulator, not here.
+
+## Jailbreak assets (Jailbreak/)
+
+The three files --jailbreak needs are bundled here so records can be produced offline:
+
+| File | Size | Purpose |
+|---|---|---|
+| reeze.tar.gz | 8.2 MB | saurik's Cydia bootstrap (Cydia 1.1.30, apt, dpkg, bash, ...) |
+| cydiasubstrate.tar | 130 KB | MobileSubstrate 0.9.7114 and its Safe Mode extension |
+| cydiahttpatch.tar | 120 KB | Cydia HTTPatch (TLS shim for 3.x; 6.x normally ignores it) |
+
+Usage: put them under X/Jailbreak/ and point irmwarekit create --cache at a
+subdirectory of X (--cache X/ipsw-cache); the bootstrap then reuses the local
+copies instead of downloading. ecreate_jailbreak_records.sh follows that layout.
