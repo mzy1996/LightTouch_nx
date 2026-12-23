@@ -406,7 +406,7 @@ fn create(args: &[String]) -> ExitCode {
         eprintln!("firmwarekit: {}", e.message);
         // An IPSW used anyway: say so first, in words, with what went wrong after it.
         if unchecked && e.code != lighttouch_firmware::error::Code::DiskFull {
-            e.message = format!("LightTouch couldn't prepare this IPSW, so it may not support it. ({})", e.message);
+            e.message = format!("Chestnut couldn't prepare this IPSW, so it may not support it. ({})", e.message);
         }
         emit(Event::error(&e));
         ExitCode::from(1)
@@ -564,7 +564,7 @@ fn k48_iboot(args: &[String]) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     let ipsw = Ipsw::open(&PathBuf::from(required(args, "--ipsw")?)).map_err(|e| e.to_string())?;
     let storage = entry.recipe.as_ref().map(|r| r.storage.clone()).unwrap_or_else(|| "16g".into());
-    // as the K48 recipe: the default seed unless one is given
+    // a fixed seed unless one is given, so the boot files compare across runs (create picks a random one)
     let seed = option(args, "--seed").unwrap_or_else(|| format!("ipad1-{}-default", entry.build));
     let identity = UnitIdentity::synthesize(&seed, &storage, None).map_err(|e| e.to_string())?;
     let boot_args = option(args, "--boot-args").unwrap_or_else(|| kboot::DEFAULT_BOOT_ARGS.into());
